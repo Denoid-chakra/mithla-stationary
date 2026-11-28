@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#772d3f">
+  <meta name="description" content="Create beautiful, Mithila-inspired school name slips. Eight slips on one A4 sheet, ready to print or download as PDF.">
+  <title>Mithila Stationary | Name Slip Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="slip-core.js" defer></script>
+  <script src="artwork.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Mithila Stationary home">
+      <span class="brand-mark" aria-hidden="true">✿</span>
+      <span>Mithila <strong>Stationary</strong><small>A LITTLE ART. A LOT OF YOU.</small></span>
+    </a>
+    <span class="header-note">Made for school. Inspired by Mithila.</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <span class="eyebrow">THE NAME SLIP STUDIO</span>
+      <h1>Little labels.<br><em>Beautiful beginnings.</em></h1>
+      <p>A touch of Mithila for every notebook. Add your details, pick a border, and make a sheet that’s uniquely yours.</p>
+      <div class="feature-line"><span>Up to 8 slips per sheet</span><span>A4 print-ready</span><span>No sign-up needed</span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="editor panel" aria-labelledby="details-title">
+        <div class="section-heading"><span class="step">01</span><div><h2 id="details-title">Make it yours</h2><p>The little details that make it personal.</p></div></div>
+        <form id="details-form">
+          <label for="student">Student name <span class="required">*</span></label>
+          <input id="student" name="student" maxlength="65" placeholder="e.g. Aarav Jha" autocomplete="name" required>
+          <div class="field-row">
+            <div><label for="class">Class</label><input id="class" name="class" maxlength="25" placeholder="e.g. IV"></div>
+            <div><label for="section">Section</label><input id="section" name="section" maxlength="20" placeholder="e.g. A"></div>
+          </div>
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" maxlength="55" placeholder="e.g. Mathematics">
+          <label for="school">School</label>
+          <input id="school" name="school" maxlength="90" placeholder="e.g. Mithila Public School" autocomplete="organization">
+
+          <label for="photo">Student photo <span class="optional">optional</span></label>
+          <div class="photo-upload">
+            <div id="photo-thumbnail" class="photo-thumbnail" aria-hidden="true">+</div>
+            <div class="upload-copy"><strong>Add a happy face</strong><span>JPG, PNG or WebP · up to 12 MB</span><label class="upload-button" for="photo">Choose photo</label></div>
+            <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          </div>
+          <button class="text-button" id="remove-photo" type="button" hidden>Remove photo</button>
+          <div class="remember-row"><input id="remember" type="checkbox" checked><label for="remember">Remember my details and photo on this device</label></div>
+          <p class="privacy-note">Fill once, reuse next time. Only the subject changes. Nothing is uploaded. On a shared phone, switch remembering off.</p>
+          <button class="text-button" id="clear-saved" type="button">Clear saved details</button>
+        </form>
+
+        <div class="section-heading border-heading"><span class="step">02</span><div><h2 id="border-title">Pick a little tradition</h2>        <p>10 artistic borders + a clean watermark style.</p></div></div>
+        <div id="border-options" class="border-options" role="group" aria-labelledby="border-title"></div>
+        <div class="section-heading border-heading"><span class="step">03</span><div><h2 id="background-title">A softer backdrop</h2><p>ChatGPT artwork, or a background of your own.</p></div></div>
+        <div class="background-controls" aria-labelledby="background-title">
+          <label for="background">Change background image</label>
+          <input id="background" type="file" accept="image/jpeg,image/png,image/webp">
+          <div class="opacity-label"><label for="opacity">Background opacity</label><output id="opacity-value" for="opacity">30%</output></div>
+          <input id="opacity" type="range" min="0" max="100" value="30" aria-label="Background opacity percent">
+          <button id="reset-background" class="text-button" type="button">Use default ChatGPT background</button>
+          <p class="privacy-note">The background sits behind the text and photo. Set opacity to 0% for plain white. JPG, PNG or WebP, up to 12 MB.</p>
+        </div>
+      </section>
+
+      <section class="preview-panel panel" aria-labelledby="preview-title">
+        <div class="preview-header"><div><span class="eyebrow">YOUR PRINT PREVIEW</span><h2 id="preview-title">One sheet. Eight little artworks.</h2></div><span class="live-badge"><i></i> Live</span></div>
+        <div class="preview-toolbar">
+          <span id="selected-border">Lotus Bloom</span>
+          <label class="slip-count-control" for="slip-count">Slips
+            <select id="slip-count">
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6">6</option>
+              <option value="7">7</option><option value="8" selected>8</option>
+            </select>
+          </label>
+          <span>A4 · 210 × 297 mm</span>
+        </div>
+        <div class="paper-desk"><div id="sheet" class="sheet" aria-label="A4 sheet with eight identical name slips"></div></div>
+        <div class="preview-footer"><span>✂ Cut along the spaces between slips</span><strong id="slip-summary">8 slips · top rows first</strong></div>
+        <div class="download-area">
+          <button id="download" class="primary-button" type="button"><span aria-hidden="true">↓</span> Download A4 PDF</button>
+          <button id="print" class="secondary-button" type="button">Print sheet</button>
+        </div>
+        <p class="download-note">Ready for home printing. On mobile, download the PDF and print or share it.</p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <footer class="site-footer"><span>Mithila Stationary</span><p>Rooted in tradition. Made for your everyday.</p><span class="footer-flower" aria-hidden="true">✿</span></footer>
+  </main>
+</body>
+</html>
