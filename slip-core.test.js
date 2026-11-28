@@ -15,7 +15,7 @@ test("all artistic and clean borders produce eight uniquely identified, escaped 
       assert.ok(svg.includes(`clip-path="url(#slip-${index}-photo)"`));
       assert.ok(svg.includes("Stationary"));
       assert.ok(!svg.includes('<A & "B">'));
-      assert.ok(svg.includes('y="346"'));
+      assert.ok(svg.includes('y="338"'));
     }
   }
   assert.throws(() => renderSlip({}, 11, measure), /valid border/);
@@ -27,6 +27,18 @@ test("clean style has a single thin border and a faint watermark rather than edg
   assert.ok(svg.includes('opacity=".065"'));
   assert.ok(!svg.includes('stroke-dasharray="2 3"'));
   assert.ok(!svg.includes('translate(48 23)'));
+});
+
+test("shop name and phone appear together at the bottom, not beneath the photo", () => {
+  for (let border = 0; border < borders.length; border++) {
+    const svg = renderSlip({ school: "A long school name that needs two lines in the available space" }, border, measure);
+    assert.equal((svg.match(/Mithila Stationary/g) || []).length, 1);
+    assert.equal((svg.match(/9810068441/g) || []).length, 1);
+    assert.ok(svg.includes('<text x="300" y="370"'));
+    assert.ok(!svg.includes('<text x="477" y="253"'));
+    assert.ok(!svg.includes('translate(477 315)'));
+    assert.ok(svg.includes('y="338"'));
+  }
 });
 
 test("custom backgrounds stay behind details with a default 30 percent opacity and bounded values", () => {

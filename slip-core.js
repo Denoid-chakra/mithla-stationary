@@ -111,12 +111,13 @@
         ${measuredText(fields.section, 300, 181, 21, 86, measure, 'font-weight="600"')}
         <text x="65" y="224" font-size="16" fill="#786a61">Subject</text>
         ${measuredText(fields.subject, 65, 254, 23, 321, measure, 'font-weight="600"')}
-        <text x="65" y="294" font-size="16" fill="#786a61">School</text>
-        ${lines.map((line, index) => measuredText(line, 65, 321 + index * 25, 20, 321, measure)).join("")}
+        <text x="65" y="287" font-size="16" fill="#786a61">School</text>
+        ${lines.map((line, index) => measuredText(line, 65, 314 + index * 24, 20, 321, measure)).join("")}
         ${photo}
         <rect x="421" y="92" width="112" height="139" rx="5" fill="none" stroke="${border.accent}" stroke-width="1.5"/>
-        <g fill="${border.ink}" text-anchor="middle"><text x="477" y="253" font-family="Georgia, serif" font-size="18">Mithila</text><text x="477" y="272" font-size="12" letter-spacing="1">Stationary</text></g>
-        <path d="M444 288H510" stroke="${border.accent}" stroke-width="1"/><g transform="translate(477 315) scale(.85)">${motif("lotus", border.ink, border.accent)}</g>
+        <rect x="62" y="345" width="476" height="32" fill="${border.paper}" opacity=".95"/>
+        <path d="M65 345H535" stroke="${border.accent}" stroke-width=".7" opacity=".5"/>
+        <text x="300" y="370" fill="${border.ink}" text-anchor="middle" font-weight="700"><tspan font-family="Georgia, serif" font-size="24">Mithila Stationary</tspan><tspan font-size="22">  |  9810068441</tspan></text>
       </g>
     </svg>`;
   }
